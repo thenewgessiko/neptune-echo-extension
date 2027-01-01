@@ -1,6 +1,8 @@
 # Neptune
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+<img src="neptune.webp" alt="Neptune icon" width="128" />
+
+![Version](https://img.shields.io/badge/version-v1.0.1-blue)
 ![Status](https://img.shields.io/badge/status-stable-green)
 ![Audio](https://img.shields.io/badge/audio-Lossless-orange)
 
@@ -26,7 +28,9 @@ Neptune is a dedicated music extension for Echo Player, exclusively designed to 
 - Multiple audio quality options.
 - Upcoming releases and spoilers support.
 - Optional upcoming releases and spoilers toggle.
-- English extension settings.
+- English extension settings and English/Italian developer diagnostics.
+- Opt-in diagnostic report for catalog and audio checks, timings, errors and cancellations.
+- Selectable report, refresh and reset; Android extensions also support copying and TXT export.
 
 ## Installation
 
