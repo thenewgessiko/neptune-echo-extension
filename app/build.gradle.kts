@@ -35,7 +35,7 @@ val extUpdateUrl: String? by project
 val gitHash = execute("git", "rev-parse", "HEAD").take(7)
 val gitCount = execute("git", "rev-list", "--count", "HEAD").toInt()
 val verCode = gitCount
-val verName = "1.0.0"
+val verName = "v1.0.1"
 
 
 val outputDir = file("${layout.buildDirectory.asFile.get()}/generated/proguard")
@@ -47,7 +47,8 @@ tasks.register("generateProguardRules") {
         generatedProguard.writeText(
             """
                 -dontobfuscate
-                -keep,allowoptimization class dev.brahmkshatriya.echo.extension.$extClass
+                -keep,allowoptimization class dev.brahmkshatriya.echo.extension.$extClass { *; }
+                -keep class dev.brahmkshatriya.echo.extension.ADNeptuneExtension { *; }
                 """.trimMargin()
         )
     }
@@ -64,11 +65,13 @@ android {
         applicationId = "dev.brahmkshatriya.echo.extension.$extId"
         minSdk = 24
         targetSdk = 36
+        versionName = verName
+        versionCode = verCode
 
         manifestPlaceholders.apply {
             put("type", "dev.brahmkshatriya.echo.${extType}")
             put("id", extId)
-            put("class_path", "dev.brahmkshatriya.echo.extension.${extClass}")
+            put("class_path", "dev.brahmkshatriya.echo.extension.ADNeptuneExtension")
             put("version", verName)
             put("version_code", verCode.toString())
             put("icon_url", extIconUrl ?: "")
